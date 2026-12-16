@@ -5,13 +5,17 @@ const links = [
 	{ href: '/posts/', label: '글' },
 	{ href: '/tags/', label: '태그' },
 	{ href: '/about/', label: '소개' },
+	{ href: '/search/', label: '검색' },
 ];
 const { pathname } = Astro.url;
 ---
 
 <header>
 	<div class="wrap bar">
-		<a class="site" href="/">{SITE.title}</a>
+		<a class="site" href="/">
+			<img src="/favicon.svg" width="24" height="24" alt="" />
+			{SITE.title}
+		</a>
 		<nav aria-label="주 메뉴">
 			{
 				links.map(({ href, label }) => (
@@ -21,8 +25,8 @@ const { pathname } = Astro.url;
 				))
 			}
 			<button type="button" id="theme-toggle" aria-label="밝은 화면과 어두운 화면 전환">
-				<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-					<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.75"
+				<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+					<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"
 					></circle>
 					<path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"></path>
 				</svg>
@@ -35,10 +39,7 @@ const { pathname } = Astro.url;
 	const root = document.documentElement;
 
 	document.getElementById('theme-toggle')?.addEventListener('click', () => {
-		const current =
-			root.dataset.theme ??
-			(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-		const next = current === 'dark' ? 'light' : 'dark';
+		const next = root.dataset.theme === 'light' ? 'dark' : 'light';
 		root.dataset.theme = next;
 		try {
 			localStorage.setItem('theme', next);
@@ -48,7 +49,11 @@ const { pathname } = Astro.url;
 
 <style>
 	header {
+		position: sticky;
+		top: 0;
+		z-index: 1;
 		border-bottom: 1px solid var(--line);
+		background: var(--bg);
 	}
 
 	.bar {
@@ -56,25 +61,28 @@ const { pathname } = Astro.url;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		min-height: 4rem;
+		height: var(--header-height);
 	}
 
 	.site {
-		color: var(--ink);
-		font-weight: 600;
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		font-size: 1.0625rem;
+		font-weight: 700;
 		text-decoration: none;
+		white-space: nowrap;
 	}
 
 	nav {
 		display: flex;
 		align-items: center;
-		gap: 0.25rem;
 	}
 
 	nav a {
-		padding: 0.5rem 0.65rem;
+		padding: 0.5rem 0.7rem;
 		color: var(--muted);
-		font-size: 1rem;
+		font-size: 0.9375rem;
 		text-decoration: none;
 	}
 
@@ -84,14 +92,15 @@ const { pathname } = Astro.url;
 	}
 
 	nav a[aria-current] {
-		font-weight: 600;
+		font-weight: 700;
 	}
 
 	button {
 		display: grid;
 		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
+		width: 2.25rem;
+		height: 2.25rem;
+		margin-right: -0.5rem;
 		padding: 0;
 		border: 0;
 		background: none;
@@ -101,5 +110,11 @@ const { pathname } = Astro.url;
 
 	button:hover {
 		color: var(--ink);
+	}
+
+	@media (max-width: 30rem) {
+		nav a {
+			padding-inline: 0.45rem;
+		}
 	}
 </style>

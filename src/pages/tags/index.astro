@@ -12,7 +12,9 @@ const tags = countByTag(await getVisiblePosts());
 		{
 			tags.map(([tag, count]) => (
 				<li>
-					<a href={tagUrl(tag)}>{tag}</a> <span>{count}</span>
+					<a href={tagUrl(tag)}>
+						#{tag} <span>{count}</span>
+					</a>
 				</li>
 			))
 		}
@@ -23,15 +25,28 @@ const tags = countByTag(await getVisiblePosts());
 	ul {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem 1.75rem;
-		margin: 2rem 0 0;
+		gap: 0.6rem;
+		margin: 1.25rem 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	a {
+		display: block;
+		padding: 0.35rem 0.75rem;
+		border: 1px solid var(--line);
+		font-size: 0.9375rem;
+		text-decoration: none;
+	}
+
+	a:hover {
+		border-color: var(--line-strong);
+		background: var(--surface);
+	}
+
 	span {
+		margin-left: 0.25rem;
 		color: var(--muted);
-		font-family: var(--mono);
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
 	}
 </style>

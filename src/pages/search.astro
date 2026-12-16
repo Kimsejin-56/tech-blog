@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="검색">
+	<h1>검색</h1>
+	<form role="search">
+		<input type="search" name="q" placeholder="제목, 본문, 태그로 검색" aria-label="검색어" autocomplete="off" />
+	</form>
+	<p id="status" class="lead" role="status"></p>
+	<ul id="results"></ul>
+</Base>
+
+<script>
+	type Entry = { url: string; title: string; description: string; text: string };
+
+	const input = document.querySelector<HTMLInputElement>('main input[name="q"]')!;
+	const status = document.getElementById('status')!;
+	const results = document.getElementById('results')!;
+	let entries: Entry[] | undefined;
+
+	function toItem({ url, title, description }: Entry) {
+		const link = document.createElement('a');
+		link.href = url;
+		link.textContent = title;
+		const summary = document.createElement('p');
+		summary.textContent = description;
+		const item = document.createElement('li');
+		item.append(link, summary);
+		return item;
+	}
+
+	async function search() {
+		const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+		if (words.length === 0) {
+			status.textContent = '';
+			results.replaceChildren();
+			return;
+		}
+		try {
+			entries ??= (await (await fetch('/search.json')).json()) as Entry[];
+		} catch {
+			status.textContent = '검색 목록을 불러오지 못했습니다. 새로고침해 주세요.';
+			return;
+		}
+		const found = entries.filter(({ text }) => words.every((word) => text.includes(word)));
+		status.textContent = found.length > 0 ? `${found.length}개 찾음` : '일치하는 글이 없습니다.';
+		results.replaceChildren(...found.map(toItem));
+	}
+
+	input.value = new URLSearchParams(location.search).get('q') ?? '';
+	input.addEventListener('input', search);
+	input.form?.addEventListener('submit', (event) => event.preventDefault());
+	search();
+</script>
+
+<style>
+	input {
+		width: 100%;
+		margin-top: 1.25rem;
+		padding: 0.85rem 1rem;
+		border: 1px solid var(--line);
+		border-radius: 0;
+		background: var(--surface);
+		color: var(--ink);
+		font: inherit;
+	}
+
+	input::placeholder {
+		color: var(--muted);
+	}
+
+	#status {
+		font-size: 0.9375rem;
+	}
+
+	ul {
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	ul :global(li) {
+		padding-block: 1rem;
+		border-top: 1px solid var(--line);
+	}
+
+	ul :global(a) {
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	ul :global(a:hover) {
+		text-decoration: underline;
+	}
+
+	ul :global(p) {
+		margin: 0.25rem 0 0;
+		color: var(--muted);
+		font-size: 0.9375rem;
+	}
+</style>

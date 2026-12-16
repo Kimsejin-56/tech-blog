@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import { CATEGORIES, SITE } from '../consts';
+import { type Post, postUrl } from '../lib/posts';
+import PostDate from './PostDate.astro';
+
+interface Props {
+	posts: Post[];
+	heading?: 'h2' | 'h3';
+}
+
+const { posts, heading: Heading = 'h2' } = Astro.props;
+---
+
+{
+	posts.length === 0 ? (
+		<p class="empty">아직 공개한 글이 없습니다.</p>
+	) : (
+		<ul>
+			{posts.map((post) => {
+				const { title, description, pubDate, category, series, tags, cover, draft } = post.data;
+				return (
+					<li>
+						{cover ? (
+							<Image class="cover" src={cover} alt="" width={640} />
+						) : (
+							<div class="cover drawn" aria-hidden="true">
+								<span class="mono">{[CATEGORIES[category], series].filter(Boolean).join(' · ')}</span>
+								<strong>{title}</strong>
+								<span class="mono foot">
+									<span>{SITE.title}</span>
+									<PostDate date={pubDate} />
+								</span>
+							</div>
+						)}
+						<div class="body">
+							<Heading class="title">
+								<a href={postUrl(post)}>{title}</a>
+								{draft && <span class="draft">초안</span>}
+							</Heading>
+							<p>{description}</p>
+							<div class="meta">
+								<PostDate date={pubDate} />
+								<span class="tags">{tags.map((tag) => `#${tag}`).join(' ')}</span>
+							</div>
+						</div>
+					</li>
+				);
+			})}
+		</ul>
+	)
+}
+
+<style>
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--line);
+	}
+
+	li:hover {
+		border-color: var(--line-strong);
+	}
+
+	.cover {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1.91;
+		border-bottom: 1px solid var(--line);
+		object-fit: cover;
+	}
+
+	.drawn {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 1.1rem 1.25rem;
+		overflow: hidden;
+		background:
+			linear-gradient(var(--surface) 1px, transparent 1px) 0 -1px / 2rem 2rem,
+			linear-gradient(90deg, var(--surface) 1px, transparent 1px) -1px 0 / 2rem 2rem;
+		color: var(--muted);
+		font-size: 0.75rem;
+		line-height: 1.4;
+	}
+
+	.drawn strong {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		color: var(--ink);
+		font-size: 1.125rem;
+		letter-spacing: -0.015em;
+	}
+
+	.foot {
+		display: flex;
+		justify-content: space-between;
+		margin-top: auto;
+	}
+
+	.body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		padding: 1.1rem 1.25rem;
+	}
+
+	.title {
+		margin: 0;
+		font-size: 1.125rem;
+	}
+
+	.title a {
+		text-decoration: none;
+	}
+
+	.title a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.draft {
+		margin-left: 0.5rem;
+		padding: 0.1rem 0.4rem;
+		border: 1px solid var(--line-strong);
+		color: var(--muted);
+		font-size: 0.75rem;
+		font-weight: 400;
+		letter-spacing: 0;
+		white-space: nowrap;
+	}
+
+	p {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		margin: 0.5rem 0 1.25rem;
+		color: var(--muted);
+		font-size: 0.9375rem;
+		line-height: 1.65;
+	}
+
+	.meta {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: auto;
+		color: var(--muted);
+		font-size: 0.8125rem;
+	}
+
+	.tags {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.empty {
+		color: var(--muted);
+	}
+</style>

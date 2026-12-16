@@ -1,0 +1,26 @@
+---
+const paths = {
+	folder: 'M1.75 4.25v8.5h12.5v-7H7.5L6 4.25z',
+	file: 'M3.75 1.75h5.5l3 3v9.5h-8.5zM9.25 1.75v3h3',
+	grid: 'M2.25 2.25h4.5v4.5h-4.5zM9.25 2.25h4.5v4.5h-4.5zM2.25 9.25h4.5v4.5h-4.5zM9.25 9.25h4.5v4.5h-4.5z',
+	hash: 'M6.25 2.25l-1.5 11.5M11.25 2.25l-1.5 11.5M2.5 5.75h11.5M2 10.25h11.5',
+	search: 'M6.75 11.5a4.75 4.75 0 1 0 0-9.5 4.75 4.75 0 0 0 0 9.5zM10.25 10.25l3.75 3.75',
+	chevron: 'M6 3.75L10.25 8 6 12.25',
+} as const;
+
+interface Props {
+	name: keyof typeof paths;
+}
+
+const { name } = Astro.props;
+---
+
+<svg class:list={['icon', name]} viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+	<path d={paths[name]} fill="none" stroke="currentColor" stroke-width="1.25"></path>
+</svg>
+
+<style>
+	.icon {
+		flex: none;
+	}
+</style>

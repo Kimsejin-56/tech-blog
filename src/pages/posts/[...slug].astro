@@ -4,39 +4,92 @@ import PostDate from '../../components/PostDate.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import { CATEGORIES } from '../../consts';
 import Base from '../../layouts/Base.astro';
-import { categoryUrl, getVisiblePosts, postUrl, tagUrl } from '../../lib/posts';
+import {
+	categoryUrl,
+	getVisiblePosts,
+	postsInSeries,
+	postUrl,
+	seriesUrl,
+	tagUrl,
+} from '../../lib/posts';
 
 export async function getStaticPaths() {
 	const posts = await getVisiblePosts();
 	return posts.map((post, index) => ({
 		params: { slug: post.id },
-		props: { post, newer: posts[index - 1], older: posts[index + 1] },
+		props: {
+			post,
+			newer: posts[index - 1],
+			older: posts[index + 1],
+			seriesPosts: post.data.series
+				? postsInSeries(posts, post.data.category, post.data.series)
+				: [],
+		},
 	}));
 }
 
-const { post, newer, older } = Astro.props;
-const { title, description, pubDate, updatedDate, category, tags, draft } = post.data;
+const { post, newer, older, seriesPosts } = Astro.props;
+const { title, description, pubDate, updatedDate, category, series, summary, tags, draft } =
+	post.data;
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const seriesPosition = seriesPosts.findIndex(({ id }) => id === post.id) + 1;
 ---
 
 <Base title={title} description={description} type="article">
 	<div class="layout">
 		<article>
 			<header>
-				<p class="meta">
-					<a href={categoryUrl(category)}>{CATEGORIES[category]}</a>
+				<p class="meta mono">
+					<span class="path">
+						<a href={categoryUrl(category)}>{CATEGORIES[category]}</a>
+						{series && (
+							<>
+								<span aria-hidden="true">›</span>
+								<a href={seriesUrl(category, series)}>{series}</a>
+							</>
+						)}
+					</span>
 					<PostDate date={pubDate} />
 					{updatedDate && <span>수정 <PostDate date={updatedDate} /></span>}
 					{draft && <span>초안 (배포되지 않음)</span>}
 				</p>
 				<h1>{title}</h1>
-				<p class="lead">{description}</p>
+				<p class="description">{description}</p>
 			</header>
 
 			{
+				summary.length > 0 && (
+					<section class="box summary" aria-label="요약">
+						<p class="box-title">요약</p>
+						{summary.map((line) => <p>{line}</p>)}
+					</section>
+				)
+			}
+
+			{
+				seriesPosts.length > 1 && (
+					<details class="box series" open>
+						<summary>
+							<span>시리즈 {series}</span>
+							<span class="mono">{seriesPosition}/{seriesPosts.length}</span>
+						</summary>
+						<ol>
+							{seriesPosts.map((entry) => (
+								<li>
+									<a href={postUrl(entry)} aria-current={entry.id === post.id ? 'page' : undefined}>
+										{entry.data.title}
+									</a>
+								</li>
+							))}
+						</ol>
+					</details>
+				)
+			}
+
+			{
 				tocHeadings.length > 0 && (
-					<details class="toc-inline">
+					<details class="box toc-inline">
 						<summary>목차</summary>
 						<TableOfContents headings={tocHeadings} />
 					</details>
@@ -76,25 +129,54 @@ const tocHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
 	</div>
 </Base>
 
+<script>
+	const links = new Map(
+		[...document.querySelectorAll<HTMLAnchorElement>('.toc-side a')].map((link) => [
+			decodeURIComponent(link.hash.slice(1)),
+			link,
+		]),
+	);
+	const headings = [...links.keys()]
+		.map((id) => document.getElementById(id))
+		.filter((heading) => heading !== null);
+
+	function markCurrent() {
+		const passed = headings.filter((heading) => heading.getBoundingClientRect().top < 160);
+		const current = passed.at(-1) ?? headings[0];
+		for (const [id, link] of links) {
+			if (id === current?.id) link.setAttribute('aria-current', 'true');
+			else link.removeAttribute('aria-current');
+		}
+	}
+
+	addEventListener('scroll', markCurrent, { passive: true });
+	markCurrent();
+</script>
+
 <style>
 	.layout {
 		display: grid;
-		grid-template-columns: minmax(0, 43rem) 14rem;
+		grid-template-columns: minmax(0, 44rem) 13rem;
 		justify-content: space-between;
+		gap: 3rem;
 	}
 
 	header {
-		margin-bottom: 2.5rem;
+		margin: 1rem 0 2.5rem;
 	}
 
 	.meta {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
 		gap: 0.25rem 1rem;
 		margin: 0 0 0.75rem;
 		color: var(--muted);
-		font-size: 0.9375rem;
+		font-size: 0.8125rem;
+	}
+
+	.path {
+		display: inline-flex;
+		gap: 0.4rem;
 	}
 
 	.meta a {
@@ -105,65 +187,149 @@ const tocHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
 		text-decoration: underline;
 	}
 
-	.toc-side {
-		position: sticky;
-		top: 2rem;
-		align-self: start;
-		max-height: calc(100vh - 4rem);
-		overflow-y: auto;
+	h1 {
+		font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.375rem);
+		line-height: 1.3;
+		letter-spacing: -0.025em;
+		text-wrap: balance;
 	}
 
-	.toc-side p {
-		margin: 0 0 0.5rem;
+	.description {
+		margin: 0.9rem 0 0;
+		color: var(--muted);
+		font-size: 1.125rem;
+	}
+
+	.box {
+		margin-bottom: 1.25rem;
+		padding: 1.1rem 1.4rem;
+		border: 1px solid var(--line);
+		background: var(--surface);
 		font-size: 0.9375rem;
-		font-weight: 600;
+	}
+
+	.box-title {
+		color: var(--muted);
+		font-size: 0.8125rem;
+	}
+
+	.summary p {
+		margin: 0 0 0.6rem;
+	}
+
+	.summary p:not(.box-title) {
+		color: var(--ink);
+	}
+
+	.summary p:last-child {
+		margin-bottom: 0;
+	}
+
+	summary {
+		color: var(--ink);
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	summary .mono {
+		float: right;
+		color: var(--muted);
+		font-size: 0.8125rem;
+		font-weight: 400;
+	}
+
+	.series ol {
+		margin: 0.6rem 0 0;
+		padding-left: 1.4rem;
+		color: var(--muted);
+	}
+
+	.series a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+
+	.series a:hover,
+	.series a[aria-current] {
+		color: var(--ink);
+	}
+
+	.series a[aria-current] {
+		font-weight: 700;
+	}
+
+	.prose {
+		margin-top: 2.5rem;
 	}
 
 	.toc-inline {
 		display: none;
-		margin-bottom: 2.5rem;
-		padding: 0.75rem 1rem;
-		background: var(--surface);
-		border-radius: 6px;
 	}
 
-	summary {
-		font-weight: 600;
-		cursor: pointer;
+	.toc-inline summary {
+		margin-bottom: 0.25rem;
+	}
+
+	.toc-side {
+		position: sticky;
+		top: calc(var(--header-height) + 1.5rem);
+		align-self: start;
+		max-height: calc(100vh - var(--header-height) - 3rem);
+		overflow-y: auto;
+		padding-left: 1rem;
+		border-left: 1px solid var(--line);
+	}
+
+	.toc-side p {
+		margin: 0 0 0.35rem;
+		color: var(--muted);
+		font-size: 0.8125rem;
 	}
 
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.25rem 1rem;
-		margin: 3rem 0 0;
+		gap: 0.6rem;
+		margin: 3.5rem 0 0;
 		padding: 0;
 		list-style: none;
+	}
+
+	.tags a {
+		display: block;
+		padding: 0.25rem 0.65rem;
+		border: 1px solid var(--line);
+		font-size: 0.875rem;
+		text-decoration: none;
+	}
+
+	.tags a:hover {
+		border-color: var(--line-strong);
 	}
 
 	.siblings {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 1.5rem;
+		gap: 1.25rem;
 		margin-top: 2rem;
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--line);
 	}
 
 	.siblings a {
-		color: var(--ink);
-		line-height: 1.5;
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--line);
+		font-size: 0.9375rem;
+		line-height: 1.55;
 		text-decoration: none;
 	}
 
 	.siblings a:hover {
-		color: var(--accent);
+		border-color: var(--line-strong);
 	}
 
 	.siblings span {
 		display: block;
 		color: var(--muted);
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
 	}
 
 	.newer {
@@ -171,10 +337,9 @@ const tocHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
 		text-align: right;
 	}
 
-	@media (max-width: 62rem) {
+	@media (max-width: 80rem) {
 		.layout {
-			grid-template-columns: minmax(0, 43rem);
-			justify-content: center;
+			grid-template-columns: minmax(0, 44rem);
 		}
 
 		.toc-side {

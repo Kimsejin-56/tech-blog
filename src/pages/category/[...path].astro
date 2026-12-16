@@ -1,0 +1,23 @@
+---
+import PostListPage from '../../components/PostListPage.astro';
+import { CATEGORIES, type Category } from '../../consts';
+import { getVisiblePosts, inCategory, postsInSeries, seriesNames } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getVisiblePosts();
+	return (Object.keys(CATEGORIES) as Category[]).flatMap((category) => {
+		const items = inCategory(posts, category);
+		return [
+			{ params: { path: category }, props: { title: CATEGORIES[category] as string, posts: items } },
+			...seriesNames(items).map((series) => ({
+				params: { path: `${category}/${series}` },
+				props: { title: series, posts: postsInSeries(posts, category, series) },
+			})),
+		];
+	});
+}
+
+const { title, posts } = Astro.props;
+---
+
+<PostListPage title={title} posts={posts} />

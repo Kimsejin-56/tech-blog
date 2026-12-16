@@ -4,11 +4,8 @@ import { SITE } from '../consts';
 
 <footer>
 	<div class="wrap row">
-		<span>© {new Date().getFullYear()} {SITE.title}</span>
-		<span class="links">
-			{SITE.github && <a href={SITE.github}>GitHub</a>}
-			<a href="/rss.xml">RSS</a>
-		</span>
+		<span>© {new Date().getFullYear()} {SITE.author}</span>
+		<a href="/rss.xml">RSS</a>
 	</div>
 </footer>
 
@@ -16,23 +13,21 @@ import { SITE } from '../consts';
 	footer {
 		border-top: 1px solid var(--line);
 		color: var(--muted);
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
 	}
 
 	.row {
 		display: flex;
-		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: 0.5rem 1.5rem;
 		padding-block: 1.5rem;
-	}
-
-	.links {
-		display: flex;
-		gap: 1.25rem;
 	}
 
 	a {
 		color: inherit;
+		text-decoration: none;
+	}
+
+	a:hover {
+		color: var(--ink);
 	}
 </style>

@@ -1,10 +1,10 @@
 ---
-import '@fontsource/ibm-plex-sans-kr/400.css';
-import '@fontsource/ibm-plex-sans-kr/600.css';
-import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/global.css';
+import regularFont from 'spoqa-han-sans/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Regular.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
 import { SITE } from '../consts';
 
 interface Props {
@@ -27,6 +27,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preload" href={regularFont} as="font" type="font/woff2" crossorigin />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
 		<meta property="og:site_name" content={SITE.title} />
@@ -45,9 +46,34 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 	<body>
 		<a class="skip-link" href="#main">본문으로 건너뛰기</a>
 		<Header />
-		<main id="main" class="wrap">
-			<slot />
-		</main>
+		<div class="wrap frame">
+			<Sidebar />
+			<main id="main">
+				<slot />
+			</main>
+		</div>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.frame {
+		flex: 1;
+		display: grid;
+		grid-template-columns: 15rem minmax(0, 1fr);
+		gap: 3rem;
+		padding-block: 1.5rem 5rem;
+	}
+
+	main {
+		padding-top: 0.5rem;
+	}
+
+	@media (max-width: 62rem) {
+		.frame {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			gap: 2rem;
+		}
+	}
+</style>

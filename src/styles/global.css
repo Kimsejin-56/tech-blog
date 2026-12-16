@@ -1,23 +1,37 @@
+@font-face {
+	font-family: 'Spoqa Han Sans Neo';
+	font-weight: 400;
+	font-display: swap;
+	src: url('spoqa-han-sans/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Regular.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Spoqa Han Sans Neo';
+	font-weight: 700;
+	font-display: swap;
+	src: url('spoqa-han-sans/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Bold.woff2') format('woff2');
+}
+
 :root {
-	color-scheme: light dark;
+	color-scheme: dark;
 
-	--bg: light-dark(#fafbf9, #121715);
-	--surface: light-dark(#eff3ee, #1a211e);
-	--ink: light-dark(#17211c, #e3eae6);
-	--muted: light-dark(#56645c, #9aa8a0);
-	--line: light-dark(#d9e1da, #2a3430);
-	--accent: light-dark(#0a6a4f, #74d0ad);
+	--bg: light-dark(#ffffff, #0a0a0a);
+	--surface: light-dark(#f6f6f6, #121212);
+	--raised: light-dark(#ebebeb, #1c1c1c);
+	--line: light-dark(#e4e4e4, #222222);
+	--line-strong: light-dark(#c4c4c4, #3a3a3a);
+	--ink: light-dark(#111111, #f2f2f2);
+	--text: light-dark(#2e2e2e, #d2d2d2);
+	--muted: light-dark(#666666, #989898);
 
-	--sans: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-	--mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+	--sans: 'Spoqa Han Sans Neo', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+	--mono: 'IBM Plex Mono', 'Spoqa Han Sans Neo', Consolas, monospace;
+
+	--header-height: 4rem;
 }
 
 :root[data-theme='light'] {
 	color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-	color-scheme: dark;
 }
 
 *,
@@ -27,7 +41,8 @@
 }
 
 html {
-	scroll-padding-top: 1.5rem;
+	scroll-padding-top: calc(var(--header-height) + 1.5rem);
+	scrollbar-color: var(--line-strong) transparent;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -42,21 +57,16 @@ body {
 	display: flex;
 	flex-direction: column;
 	background: var(--bg);
-	color: var(--ink);
+	color: var(--text);
 	font-family: var(--sans);
-	font-size: 1.0625rem;
+	font-size: 1rem;
 	line-height: 1.75;
 	word-break: keep-all;
 	overflow-wrap: break-word;
 }
 
-main {
-	flex: 1;
-	padding-block: 3rem 5rem;
-}
-
 .wrap {
-	width: min(100% - 2.5rem, 62rem);
+	width: min(100% - 2.5rem, 80rem);
 	margin-inline: auto;
 }
 
@@ -64,35 +74,39 @@ h1,
 h2,
 h3,
 h4 {
-	font-weight: 600;
-	line-height: 1.35;
+	color: var(--ink);
+	font-weight: 700;
+	line-height: 1.4;
 	letter-spacing: -0.015em;
-	text-wrap: balance;
 }
 
 h1 {
 	margin: 0;
-	font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.375rem);
-	font-weight: 600;
+	font-size: 1.625rem;
 }
 
 a {
-	color: var(--accent);
-	text-underline-offset: 0.2em;
-	text-decoration-thickness: 1px;
+	color: var(--ink);
+	text-underline-offset: 0.25em;
+	text-decoration-color: var(--line-strong);
+}
+
+a:hover {
+	text-decoration-color: currentColor;
 }
 
 :focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 3px;
-	border-radius: 2px;
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
 }
 
 .lead {
-	max-width: 40rem;
 	margin: 0.75rem 0 0;
 	color: var(--muted);
-	font-size: 1.125rem;
+}
+
+.mono {
+	font-family: var(--mono);
 }
 
 .skip-link {
@@ -106,7 +120,12 @@ a {
 .skip-link:focus {
 	left: 1rem;
 	top: 1rem;
-	z-index: 1;
+	z-index: 2;
+}
+
+.prose {
+	font-size: 1.0625rem;
+	line-height: 1.85;
 }
 
 .prose > :first-child {
@@ -114,7 +133,7 @@ a {
 }
 
 .prose h2 {
-	margin: 3rem 0 1rem;
+	margin: 3.5rem 0 1rem;
 	font-size: 1.5rem;
 }
 
@@ -135,17 +154,27 @@ a {
 }
 
 .prose li + li {
-	margin-top: 0.35rem;
+	margin-top: 0.4rem;
+}
+
+.prose li::marker {
+	color: var(--muted);
+}
+
+.prose strong {
+	color: var(--ink);
 }
 
 .prose img {
 	max-width: 100%;
 	height: auto;
+	border: 1px solid var(--line);
 }
 
 .prose blockquote {
 	margin: 0 0 1.25rem;
-	padding: 0.9rem 1.15rem;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--line);
 	background: var(--surface);
 	color: var(--muted);
 }
@@ -179,7 +208,8 @@ a {
 }
 
 .prose th {
-	font-weight: 600;
+	color: var(--ink);
+	font-weight: 700;
 	white-space: nowrap;
 }
 
@@ -190,16 +220,17 @@ a {
 
 .prose :not(pre) > code {
 	padding: 0.1em 0.35em;
+	border: 1px solid var(--line);
 	background: var(--surface);
-	border-radius: 3px;
+	color: var(--ink);
 }
 
 .prose pre {
 	margin: 0 0 1.5rem;
 	padding: 1.1rem 1.25rem;
 	overflow-x: auto;
+	border: 1px solid var(--line);
 	background: var(--surface) !important;
-	border-radius: 6px;
 	font-size: 0.9375rem;
 	line-height: 1.65;
 }

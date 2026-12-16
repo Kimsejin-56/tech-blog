@@ -1,31 +1,69 @@
 ---
-import PostList from '../components/PostList.astro';
+import PostGrid from '../components/PostGrid.astro';
 import { SITE } from '../consts';
 import Base from '../layouts/Base.astro';
-import { getVisiblePosts } from '../lib/posts';
+import { countByTag, getVisiblePosts, seriesNames } from '../lib/posts';
 
-const RECENT_COUNT = 7;
+const RECENT_COUNT = 6;
 const posts = await getVisiblePosts();
 ---
 
 <Base>
-	<h1>{SITE.title}</h1>
-	<p class="lead">{SITE.description}</p>
+	<section class="intro">
+		<img src="/favicon.svg" width="72" height="72" alt="" />
+		<div>
+			<h1>{SITE.title}</h1>
+			<p>{SITE.description}</p>
+			<p class="mono stats">
+				글 {posts.length} · 시리즈 {seriesNames(posts).length} · 태그 {countByTag(posts).length}
+			</p>
+			<p class="links"><a href={SITE.github}>GitHub</a> <a href="/rss.xml">RSS</a></p>
+		</div>
+	</section>
 
 	<section>
-		<h2>최근 글</h2>
-		<PostList posts={posts.slice(0, RECENT_COUNT)} />
-		{posts.length > RECENT_COUNT && <a href="/posts/">전체 글 {posts.length}개 보기</a>}
+		<h2>최신 글</h2>
+		<PostGrid posts={posts.slice(0, RECENT_COUNT)} heading="h3" />
+		<p class="more"><a href="/posts/">전체 글 보기 →</a></p>
 	</section>
 </Base>
 
 <style>
-	section {
-		margin-top: 3.5rem;
+	.intro {
+		display: flex;
+		gap: 1.5rem;
+		margin-bottom: 2.5rem;
+		padding-bottom: 2.5rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.intro img {
+		flex: none;
+		border: 1px solid var(--line);
+	}
+
+	.intro p {
+		margin: 0.35rem 0 0;
+	}
+
+	.stats {
+		color: var(--muted);
+		font-size: 0.8125rem;
+	}
+
+	.links {
+		display: flex;
+		gap: 1rem;
+		font-size: 0.9375rem;
 	}
 
 	h2 {
 		margin: 0 0 1rem;
-		font-size: 1.25rem;
+		font-size: 1.125rem;
+	}
+
+	.more {
+		margin: 1.5rem 0 0;
+		font-size: 0.9375rem;
 	}
 </style>
