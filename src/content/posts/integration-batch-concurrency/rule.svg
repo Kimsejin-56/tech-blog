@@ -1,0 +1,10 @@
+<svg viewBox="0 0 480 232" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="외부 설정에만 있으면 추가, 둘 다 있으면 그대로, DB에만 있으면 삭제">
+  <g fill="currentColor" stroke="none" font-size="13" text-anchor="middle"><text x="110" y="32">외부 설정</text><text x="230" y="32">DB</text><text x="380" y="32">배치가 하는 일</text></g>
+  <path d="M60 48H440" stroke-opacity=".3"/>
+  <g><circle cx="110" cy="80" r="8" fill="currentColor"/><path d="M124 80H216" stroke-opacity=".35"/><circle cx="230" cy="80" r="8" stroke-dasharray="3 3"/></g>
+  <g><circle cx="110" cy="128" r="8" fill="currentColor"/><path d="M124 128H216" stroke-opacity=".35"/><circle cx="230" cy="128" r="8" fill="currentColor"/></g>
+  <g><circle cx="110" cy="176" r="8" stroke-dasharray="3 3"/><path d="M124 176H216" stroke-opacity=".35"/><circle cx="230" cy="176" r="8" fill="currentColor"/></g>
+  <path d="M256 80H326M321 76L326 80L321 84M256 128H326M321 124L326 128L321 132M256 176H326M321 172L326 176L321 180"/>
+  <g fill="currentColor" stroke="none" font-size="14" text-anchor="middle"><text x="380" y="85">추가</text><text x="380" y="133">그대로 둔다</text><text x="380" y="181">삭제</text></g>
+  <g fill="currentColor" stroke="none" font-size="13"><circle cx="152" cy="214" r="5" fill="currentColor" stroke="currentColor"/><text x="164" y="218">있음</text><circle cx="232" cy="214" r="5" fill="none" stroke="currentColor" stroke-dasharray="2.5 2.5"/><text x="244" y="218">없음</text></g>
+</svg>

@@ -1,0 +1,9 @@
+<svg viewBox="0 0 480 204" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="서비스마다 짧은 트랜잭션을 열어 따로 커밋하거나 롤백한다">
+  <path d="M76 28H466M76 22V34M466 22V34"/>
+  <g fill="currentColor" stroke="none" font-size="13"><text x="271" y="17" text-anchor="middle">배치 실행 한 번</text><text x="14" y="84">Manila</text><text x="14" y="160">RGW</text></g>
+  <path d="M76 80H178M262 156H364" stroke-dasharray="3 4"/>
+  <rect x="180" y="62" width="70" height="36" rx="3"/><rect x="366" y="138" width="66" height="36" rx="3"/>
+  <g fill="currentColor" stroke="none" font-size="13" text-anchor="middle"><text x="127" y="70">조회, 락 없음</text><text x="215" y="85">락, CAS</text><text x="313" y="146">조회, 락 없음</text><text x="399" y="161">락 실패</text></g>
+  <g fill="currentColor" stroke="none" font-size="13"><text x="257" y="85">커밋</text><text x="439" y="161">롤백</text></g>
+  <g fill="currentColor" stroke="none" font-size="11" text-anchor="middle"><text x="215" y="115">REQUIRES_NEW</text><text x="399" y="191">REQUIRES_NEW</text></g>
+</svg>

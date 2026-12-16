@@ -1,0 +1,55 @@
+---
+interface Props {
+	caption: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<figure>
+	<div class="canvas"><slot /></div>
+	<figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+	figure {
+		margin: 2rem 0;
+	}
+
+	.canvas {
+		--figure-bg: var(--surface);
+		padding: 1.75rem 1.25rem;
+		background: var(--figure-bg);
+		color: var(--ink);
+	}
+
+	.canvas :global(svg) {
+		display: block;
+		width: 100%;
+		max-width: 34rem;
+		height: auto;
+		margin-inline: auto;
+	}
+
+	figcaption {
+		margin-top: 0.75rem;
+		color: var(--muted);
+		font-size: 0.875rem;
+		line-height: 1.6;
+	}
+
+	@media (max-width: 40rem) {
+		.canvas {
+			padding: 1.25rem 0.5rem;
+		}
+
+		.canvas :global(svg [font-size='13']),
+		.canvas :global(svg [font-size='14']) {
+			font-size: 16.5px;
+		}
+
+		.canvas :global(svg [font-size='11']) {
+			font-size: 14px;
+		}
+	}
+</style>

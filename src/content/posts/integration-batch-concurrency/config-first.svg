@@ -1,0 +1,10 @@
+<svg viewBox="0 0 480 252" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="설정을 먼저 읽으면 변경 뒤의 DB 값이 기준이 되어 CAS가 통과한다">
+  <path d="M170 28H285M170 22V34M285 22V34"/><path d="M285 36V124" stroke-opacity=".3" stroke-dasharray="2 4"/>
+  <g fill="currentColor" stroke="none" font-size="13"><text x="227" y="17" text-anchor="middle">연동 API</text><text x="293" y="33">커밋</text><text x="14" y="80">외부 설정</text><text x="14" y="140">DB</text><text x="14" y="204">배치</text></g>
+  <path d="M90 88H195V64H466M90 148H285V124H466"/><path d="M90 200H466" stroke-opacity=".35"/>
+  <path d="M130 194V93M335 194V129M425 194V129" stroke-dasharray="3 4" stroke-opacity=".7"/>
+  <circle cx="130" cy="88" r="4" fill="var(--figure-bg)"/><circle cx="335" cy="124" r="4" fill="var(--figure-bg)"/><circle cx="425" cy="124" r="4.5" fill="currentColor"/>
+  <g fill="currentColor"><circle cx="130" cy="200" r="4"/><circle cx="335" cy="200" r="4"/><circle cx="425" cy="200" r="4"/></g>
+  <g fill="currentColor" stroke="none" font-size="13" font-style="italic"><text x="98" y="80">a</text><text x="204" y="56">b</text><text x="98" y="140">a</text><text x="294" y="116">b</text></g>
+  <g fill="currentColor" stroke="none" font-size="13" text-anchor="middle"><text x="130" y="224">① 설정 읽기</text><text x="130" y="243">a</text><text x="335" y="224">② DB 읽기</text><text x="335" y="243">b</text><text x="425" y="224">③ CAS</text><text x="425" y="243">b = b, 통과</text></g>
+</svg>
