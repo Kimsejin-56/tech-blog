@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { countByTag, getVisiblePosts, tagUrl } from '../../lib/posts';
+
+const tags = countByTag(await getVisiblePosts());
+---
+
+<Base title="태그">
+	<h1>태그</h1>
+	{tags.length === 0 && <p class="lead">아직 태그가 없습니다.</p>}
+	<ul>
+		{
+			tags.map(([tag, count]) => (
+				<li>
+					<a href={tagUrl(tag)}>{tag}</a> <span>{count}</span>
+				</li>
+			))
+		}
+	</ul>
+</Base>
+
+<style>
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.75rem;
+		margin: 2rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	span {
+		color: var(--muted);
+		font-family: var(--mono);
+		font-size: 0.875rem;
+	}
+</style>

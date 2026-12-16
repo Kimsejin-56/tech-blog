@@ -1,0 +1,14 @@
+---
+import CategoryNav from '../../components/CategoryNav.astro';
+import PostList from '../../components/PostList.astro';
+import Base from '../../layouts/Base.astro';
+import { getVisiblePosts } from '../../lib/posts';
+
+const posts = await getVisiblePosts();
+---
+
+<Base title="글">
+	<h1>글</h1>
+	<CategoryNav />
+	<PostList posts={posts} />
+</Base>

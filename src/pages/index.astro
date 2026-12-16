@@ -1,0 +1,31 @@
+---
+import PostList from '../components/PostList.astro';
+import { SITE } from '../consts';
+import Base from '../layouts/Base.astro';
+import { getVisiblePosts } from '../lib/posts';
+
+const RECENT_COUNT = 7;
+const posts = await getVisiblePosts();
+---
+
+<Base>
+	<h1>{SITE.title}</h1>
+	<p class="lead">{SITE.description}</p>
+
+	<section>
+		<h2>최근 글</h2>
+		<PostList posts={posts.slice(0, RECENT_COUNT)} />
+		{posts.length > RECENT_COUNT && <a href="/posts/">전체 글 {posts.length}개 보기</a>}
+	</section>
+</Base>
+
+<style>
+	section {
+		margin-top: 3.5rem;
+	}
+
+	h2 {
+		margin: 0 0 1rem;
+		font-size: 1.25rem;
+	}
+</style>

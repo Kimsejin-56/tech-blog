@@ -1,0 +1,38 @@
+---
+import { SITE } from '../consts';
+---
+
+<footer>
+	<div class="wrap row">
+		<span>© {new Date().getFullYear()} {SITE.title}</span>
+		<span class="links">
+			{SITE.github && <a href={SITE.github}>GitHub</a>}
+			<a href="/rss.xml">RSS</a>
+		</span>
+	</div>
+</footer>
+
+<style>
+	footer {
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 0.9375rem;
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		padding-block: 1.5rem;
+	}
+
+	.links {
+		display: flex;
+		gap: 1.25rem;
+	}
+
+	a {
+		color: inherit;
+	}
+</style>

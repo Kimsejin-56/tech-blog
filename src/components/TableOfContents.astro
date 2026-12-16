@@ -1,0 +1,46 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<ol>
+	{
+		headings.map(({ slug, text, depth }) => (
+			<li class:list={{ nested: depth > 2 }}>
+				<a href={`#${slug}`}>{text}</a>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+	}
+
+	li {
+		padding-block: 0.3rem;
+	}
+
+	.nested {
+		padding-left: 1rem;
+	}
+
+	a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+
+	a:hover {
+		color: var(--accent);
+	}
+</style>

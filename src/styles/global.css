@@ -1,0 +1,214 @@
+:root {
+	color-scheme: light dark;
+
+	--bg: light-dark(#fafbf9, #121715);
+	--surface: light-dark(#eff3ee, #1a211e);
+	--ink: light-dark(#17211c, #e3eae6);
+	--muted: light-dark(#56645c, #9aa8a0);
+	--line: light-dark(#d9e1da, #2a3430);
+	--accent: light-dark(#0a6a4f, #74d0ad);
+
+	--sans: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+	--mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-padding-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--sans);
+	font-size: 1.0625rem;
+	line-height: 1.75;
+	word-break: keep-all;
+	overflow-wrap: break-word;
+}
+
+main {
+	flex: 1;
+	padding-block: 3rem 5rem;
+}
+
+.wrap {
+	width: min(100% - 2.5rem, 62rem);
+	margin-inline: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+
+h1 {
+	margin: 0;
+	font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.375rem);
+	font-weight: 600;
+}
+
+a {
+	color: var(--accent);
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+.lead {
+	max-width: 40rem;
+	margin: 0.75rem 0 0;
+	color: var(--muted);
+	font-size: 1.125rem;
+}
+
+.skip-link {
+	position: absolute;
+	left: -999rem;
+	padding: 0.5rem 1rem;
+	background: var(--ink);
+	color: var(--bg);
+}
+
+.skip-link:focus {
+	left: 1rem;
+	top: 1rem;
+	z-index: 1;
+}
+
+.prose > :first-child {
+	margin-top: 0;
+}
+
+.prose h2 {
+	margin: 3rem 0 1rem;
+	font-size: 1.5rem;
+}
+
+.prose h3 {
+	margin: 2.25rem 0 0.75rem;
+	font-size: 1.1875rem;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+	margin: 0 0 1.25rem;
+}
+
+.prose ul,
+.prose ol {
+	padding-left: 1.4rem;
+}
+
+.prose li + li {
+	margin-top: 0.35rem;
+}
+
+.prose img {
+	max-width: 100%;
+	height: auto;
+}
+
+.prose blockquote {
+	margin: 0 0 1.25rem;
+	padding: 0.9rem 1.15rem;
+	background: var(--surface);
+	color: var(--muted);
+}
+
+.prose blockquote > :last-child {
+	margin-bottom: 0;
+}
+
+.prose hr {
+	margin: 2.5rem 0;
+	border: 0;
+	border-top: 1px solid var(--line);
+}
+
+.prose table {
+	display: block;
+	max-width: 100%;
+	margin: 0 0 1.5rem;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+.prose th,
+.prose td {
+	padding: 0.6rem 1.25rem 0.6rem 0;
+	border-bottom: 1px solid var(--line);
+	text-align: left;
+	vertical-align: top;
+}
+
+.prose th {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.prose code {
+	font-family: var(--mono);
+	font-size: 0.9em;
+}
+
+.prose :not(pre) > code {
+	padding: 0.1em 0.35em;
+	background: var(--surface);
+	border-radius: 3px;
+}
+
+.prose pre {
+	margin: 0 0 1.5rem;
+	padding: 1.1rem 1.25rem;
+	overflow-x: auto;
+	background: var(--surface) !important;
+	border-radius: 6px;
+	font-size: 0.9375rem;
+	line-height: 1.65;
+}
+
+.prose pre code {
+	font-size: inherit;
+}
+
+.astro-code,
+.astro-code span {
+	color: light-dark(var(--shiki-light), var(--shiki-dark));
+}

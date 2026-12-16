@@ -1,0 +1,188 @@
+---
+import { render } from 'astro:content';
+import PostDate from '../../components/PostDate.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import { CATEGORIES } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { categoryUrl, getVisiblePosts, postUrl, tagUrl } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getVisiblePosts();
+	return posts.map((post, index) => ({
+		params: { slug: post.id },
+		props: { post, newer: posts[index - 1], older: posts[index + 1] },
+	}));
+}
+
+const { post, newer, older } = Astro.props;
+const { title, description, pubDate, updatedDate, category, tags, draft } = post.data;
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter(({ depth }) => depth === 2 || depth === 3);
+---
+
+<Base title={title} description={description} type="article">
+	<div class="layout">
+		<article>
+			<header>
+				<p class="meta">
+					<a href={categoryUrl(category)}>{CATEGORIES[category]}</a>
+					<PostDate date={pubDate} />
+					{updatedDate && <span>수정 <PostDate date={updatedDate} /></span>}
+					{draft && <span>초안 (배포되지 않음)</span>}
+				</p>
+				<h1>{title}</h1>
+				<p class="lead">{description}</p>
+			</header>
+
+			{
+				tocHeadings.length > 0 && (
+					<details class="toc-inline">
+						<summary>목차</summary>
+						<TableOfContents headings={tocHeadings} />
+					</details>
+				)
+			}
+
+			<div class="prose"><Content /></div>
+
+			{
+				tags.length > 0 && (
+					<ul class="tags" aria-label="태그">
+						{tags.map((tag) => (
+							<li><a href={tagUrl(tag)}>#{tag}</a></li>
+						))}
+					</ul>
+				)
+			}
+
+			{
+				(newer || older) && (
+					<nav class="siblings" aria-label="이전 글과 다음 글">
+						{older && <a href={postUrl(older)}><span>이전 글</span>{older.data.title}</a>}
+						{newer && <a class="newer" href={postUrl(newer)}><span>다음 글</span>{newer.data.title}</a>}
+					</nav>
+				)
+			}
+		</article>
+
+		{
+			tocHeadings.length > 0 && (
+				<nav class="toc-side" aria-label="목차">
+					<p>목차</p>
+					<TableOfContents headings={tocHeadings} />
+				</nav>
+			)
+		}
+	</div>
+</Base>
+
+<style>
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 43rem) 14rem;
+		justify-content: space-between;
+	}
+
+	header {
+		margin-bottom: 2.5rem;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 1rem;
+		margin: 0 0 0.75rem;
+		color: var(--muted);
+		font-size: 0.9375rem;
+	}
+
+	.meta a {
+		text-decoration: none;
+	}
+
+	.meta a:hover {
+		text-decoration: underline;
+	}
+
+	.toc-side {
+		position: sticky;
+		top: 2rem;
+		align-self: start;
+		max-height: calc(100vh - 4rem);
+		overflow-y: auto;
+	}
+
+	.toc-side p {
+		margin: 0 0 0.5rem;
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	.toc-inline {
+		display: none;
+		margin-bottom: 2.5rem;
+		padding: 0.75rem 1rem;
+		background: var(--surface);
+		border-radius: 6px;
+	}
+
+	summary {
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1rem;
+		margin: 3rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.siblings {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.5rem;
+		margin-top: 2rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.siblings a {
+		color: var(--ink);
+		line-height: 1.5;
+		text-decoration: none;
+	}
+
+	.siblings a:hover {
+		color: var(--accent);
+	}
+
+	.siblings span {
+		display: block;
+		color: var(--muted);
+		font-size: 0.875rem;
+	}
+
+	.newer {
+		grid-column: 2;
+		text-align: right;
+	}
+
+	@media (max-width: 62rem) {
+		.layout {
+			grid-template-columns: minmax(0, 43rem);
+			justify-content: center;
+		}
+
+		.toc-side {
+			display: none;
+		}
+
+		.toc-inline {
+			display: block;
+		}
+	}
+</style>

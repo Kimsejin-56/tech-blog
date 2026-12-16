@@ -1,0 +1,18 @@
+---
+interface Props {
+	date: Date;
+}
+
+const iso = Astro.props.date.toISOString().slice(0, 10);
+---
+
+<time datetime={iso}>{iso.replaceAll('-', '.')}</time>
+
+<style>
+	time {
+		font-family: var(--mono);
+		font-size: 0.875rem;
+		color: var(--muted);
+		white-space: nowrap;
+	}
+</style>
