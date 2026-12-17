@@ -1,0 +1,9 @@
+<svg viewBox="0 0 480 208" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="첫 번째 요청이 작업 중을 커밋하고 외부 설정을 바꾸는 동안, 두 번째 요청은 CAS가 0건이라 바로 거절된다">
+  <path d="M204 28H466M204 22V34M466 22V34"/>
+  <g fill="currentColor" stroke="none" font-size="13"><text x="335" y="17" text-anchor="middle">DB에 “작업 중”이 남아 있는 시간</text><text x="14" y="85">첫 번째 요청</text><text x="14" y="165">두 번째 요청</text></g>
+  <path d="M206 80H384" stroke-dasharray="3 4"/>
+  <rect x="108" y="62" width="96" height="36" rx="3"/><rect x="386" y="62" width="80" height="36" rx="3"/><rect x="230" y="142" width="96" height="36" rx="3"/>
+  <g fill="currentColor" stroke="none" font-size="13" text-anchor="middle"><text x="156" y="85">작업 중 저장</text><text x="295" y="70">외부 설정 변경, 1~2분</text><text x="426" y="85">결과 저장</text><text x="278" y="165">작업 중 저장</text></g>
+  <g fill="currentColor" stroke="none" font-size="13"><text x="334" y="165">바로 거절</text></g>
+  <g fill="currentColor" stroke="none" font-size="11" text-anchor="middle"><text x="156" y="115">CAS 1건, 커밋</text><text x="426" y="115">커밋</text><text x="278" y="195">CAS 0건</text></g>
+</svg>
