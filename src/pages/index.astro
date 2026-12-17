@@ -6,6 +6,12 @@ import { countByTag, getVisiblePosts, seriesNames } from '../lib/posts';
 
 const RECENT_COUNT = 6;
 const posts = await getVisiblePosts();
+const seriesCount = seriesNames(posts).length;
+const stats = [
+	`글 ${posts.length}`,
+	seriesCount > 0 && `시리즈 ${seriesCount}`,
+	`태그 ${countByTag(posts).length}`,
+].filter(Boolean);
 ---
 
 <Base>
@@ -14,9 +20,7 @@ const posts = await getVisiblePosts();
 		<div>
 			<h1>{SITE.title}</h1>
 			<p>{SITE.description}</p>
-			<p class="mono stats">
-				글 {posts.length} · 시리즈 {seriesNames(posts).length} · 태그 {countByTag(posts).length}
-			</p>
+			<p class="mono stats">{stats.join(' · ')}</p>
 			<p class="links"><a href={SITE.github}>GitHub</a> <a href="/rss.xml">RSS</a></p>
 		</div>
 	</section>
