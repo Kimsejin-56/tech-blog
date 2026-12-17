@@ -1,5 +1,5 @@
 export const SITE = {
-	url: 'https://example.com',
+	url: 'https://tech-blog.kimsejin.workers.dev',
 	title: '기술 블로그',
 	description: '백엔드 개발을 하며 배운 것을 기록합니다.',
 	author: 'Kimsejin-56',
