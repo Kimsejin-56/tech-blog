@@ -1,0 +1,11 @@
+<svg viewBox="0 0 480 226" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="월 집계 쿼리에서 인덱스 항목 363건을 읽은 뒤, ICP가 없으면 363건 모두 클러스터드 인덱스로 가고, ICP가 있으면 31건만 가고, 커버링 인덱스면 한 건도 가지 않는다">
+  <g fill="currentColor" stroke="none" font-size="13" text-anchor="middle"><text x="170" y="20">세컨더리 인덱스</text><text x="404" y="20">클러스터드 인덱스</text></g>
+  <g fill="currentColor" stroke="none" font-size="13"><text x="14" y="66">ICP 없음</text><text x="14" y="130">ICP</text><text x="14" y="194">커버링</text></g>
+  <rect x="100" y="44" width="140" height="36" rx="3"/><rect x="100" y="108" width="140" height="36" rx="3"/><rect x="100" y="172" width="140" height="36" rx="3"/>
+  <g fill="currentColor" stroke="none" font-size="11" text-anchor="middle"><text x="170" y="66">363건 읽음</text><text x="170" y="130">363건 읽고 31건 통과</text><text x="170" y="194">363건 읽음</text></g>
+  <rect x="352" y="44" width="104" height="36" rx="3"/><rect x="352" y="108" width="104" height="36" rx="3"/><rect x="352" y="172" width="104" height="36" rx="3" stroke-dasharray="3 4"/>
+  <g fill="currentColor" stroke="none" font-size="11" text-anchor="middle"><text x="404" y="66">363번 재접근</text><text x="404" y="130">31번 재접근</text><text x="404" y="194">재접근 없음</text></g>
+  <path d="M246 54H346M246 62H346M246 70H346"/><path d="M340 50L346 54L340 58M340 58L346 62L340 66M340 66L346 70L340 74"/>
+  <path d="M246 126H346"/><path d="M340 122L346 126L340 130"/>
+  <g fill="currentColor" stroke="none" font-size="11" text-anchor="middle"><text x="296" y="194">usage도 인덱스에</text></g>
+</svg>

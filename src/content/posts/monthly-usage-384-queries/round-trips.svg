@@ -1,0 +1,12 @@
+<svg viewBox="0 0 480 244" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="개선 전에는 요청 한 번에 유형 12개마다 일별 조회 31번과 월 집계 1번을 보내 384번 DB에 다녀왔고, 개선 후에는 한 번만 조회해 애플리케이션에서 나눈다">
+  <g fill="currentColor" stroke="none" font-size="13"><text x="14" y="22">개선 전</text><text x="14" y="160">개선 후</text></g>
+  <rect x="14" y="40" width="84" height="36" rx="3"/><rect x="380" y="40" width="86" height="36" rx="3"/>
+  <g fill="currentColor" stroke="none" font-size="13" text-anchor="middle"><text x="56" y="63">API 요청</text><text x="423" y="63">DB</text></g>
+  <path d="M104 46H374M104 54H374M104 62H374M104 70H374" stroke-dasharray="2 5"/>
+  <path d="M368 42L374 46L368 50"/>
+  <g fill="currentColor" stroke="none" font-size="11" text-anchor="middle"><text x="239" y="98">유형 12개 × (일별 최신 31번 + 월 집계 1번)</text><text x="239" y="120">= 요청 한 번에 384번 왕복</text></g>
+  <rect x="14" y="176" width="84" height="36" rx="3"/><rect x="380" y="176" width="86" height="36" rx="3"/>
+  <g fill="currentColor" stroke="none" font-size="13" text-anchor="middle"><text x="56" y="199">API 요청</text><text x="423" y="199">DB</text></g>
+  <path d="M104 194H374"/><path d="M368 190L374 194L368 198"/>
+  <g fill="currentColor" stroke="none" font-size="11" text-anchor="middle"><text x="239" y="186">프로젝트 · 월 범위로 1번</text><text x="239" y="234">유형 분류와 최소 · 최대 · 평균은 애플리케이션에서</text></g>
+</svg>

@@ -1,0 +1,11 @@
+<svg viewBox="0 0 480 236" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="인덱스는 프로젝트, 날짜, 유형 순으로 정렬되어 있어 날짜 범위 안에서 유형은 날마다 다시 처음부터 시작한다. 그래서 유형 조건으로는 범위를 좁히지 못하고 범위 안의 항목을 하나씩 확인해야 한다">
+  <g fill="currentColor" stroke="none" font-size="13"><text x="14" y="20">인덱스 (project_id, date, resource_type, …)</text></g>
+  <g fill="currentColor" stroke="none" font-size="11"><text x="14" y="50">project-7</text><text x="14" y="78">project-7</text><text x="14" y="106">project-7</text><text x="14" y="134">project-7</text><text x="14" y="162">project-7</text><text x="14" y="190">project-7</text>
+    <text x="92" y="50">08-01</text><text x="92" y="78">08-01</text><text x="92" y="106">08-01</text><text x="92" y="134">08-02</text><text x="92" y="162">08-02</text><text x="92" y="190">08-02</text>
+    <text x="150" y="50">instance</text><text x="150" y="78">vcpu</text><text x="150" y="106">ram</text><text x="150" y="134">instance</text><text x="150" y="162">vcpu</text><text x="150" y="190">ram</text></g>
+  <rect x="8" y="34" width="210" height="24" rx="2" stroke-dasharray="2 3"/><rect x="8" y="62" width="210" height="24" rx="2" stroke-width="2"/><rect x="8" y="90" width="210" height="24" rx="2" stroke-dasharray="2 3"/><rect x="8" y="118" width="210" height="24" rx="2" stroke-dasharray="2 3"/><rect x="8" y="146" width="210" height="24" rx="2" stroke-width="2"/><rect x="8" y="174" width="210" height="24" rx="2" stroke-dasharray="2 3"/>
+  <g fill="currentColor" stroke="none" font-size="11"><text x="96" y="216">⋮ 8월 31일까지</text></g>
+  <path d="M240 34V198M234 34H240M234 198H240"/>
+  <g fill="currentColor" stroke="none" font-size="13"><text x="254" y="100">date 범위로 좁힌 구간</text></g>
+  <g fill="currentColor" stroke="none" font-size="11"><text x="254" y="122">유형은 날마다 다시 정렬되어</text><text x="254" y="142">유형 조건으로는 더 좁히지 못한다</text><text x="254" y="170">굵은 칸 = vcpu 조건에 맞는 항목</text><text x="254" y="190">점선 칸 = 확인하고 버리는 항목</text></g>
+</svg>
