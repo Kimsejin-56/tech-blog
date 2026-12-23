@@ -13,3 +13,13 @@ export const CATEGORIES = {
 } as const;
 
 export type Category = keyof typeof CATEGORIES;
+
+export const ARTS = ['converge', 'overlap', 'trace', 'layers'] as const;
+
+export type Art = (typeof ARTS)[number];
+
+export const CATEGORY_ART: Record<Category, Art> = {
+	devlog: 'converge',
+	troubleshooting: 'trace',
+	concept: 'layers',
+};

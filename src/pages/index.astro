@@ -2,27 +2,16 @@
 import PostGrid from '../components/PostGrid.astro';
 import { SITE } from '../consts';
 import Base from '../layouts/Base.astro';
-import { countByTag, getVisiblePosts, seriesNames } from '../lib/posts';
+import { getVisiblePosts } from '../lib/posts';
 
 const RECENT_COUNT = 6;
 const posts = await getVisiblePosts();
-const seriesCount = seriesNames(posts).length;
-const stats = [
-	`글 ${posts.length}`,
-	seriesCount > 0 && `시리즈 ${seriesCount}`,
-	`태그 ${countByTag(posts).length}`,
-].filter(Boolean);
 ---
 
 <Base>
 	<section class="intro">
-		<img src="/favicon.svg" width="72" height="72" alt="" />
-		<div>
-			<h1>{SITE.title}</h1>
-			<p>{SITE.description}</p>
-			<p class="mono stats">{stats.join(' · ')}</p>
-			<p class="links"><a href={SITE.github}>GitHub</a> <a href="/rss.xml">RSS</a></p>
-		</div>
+		<h1>{SITE.title}</h1>
+		<p class="lead">{SITE.description}</p>
 	</section>
 
 	<section>
@@ -34,36 +23,12 @@ const stats = [
 
 <style>
 	.intro {
-		display: flex;
-		gap: 1.5rem;
-		margin-bottom: 2.5rem;
-		padding-bottom: 2.5rem;
-		border-bottom: 1px solid var(--line);
-	}
-
-	.intro img {
-		flex: none;
-		border: 1px solid var(--line);
-	}
-
-	.intro p {
-		margin: 0.35rem 0 0;
-	}
-
-	.stats {
-		color: var(--muted);
-		font-size: 0.8125rem;
-	}
-
-	.links {
-		display: flex;
-		gap: 1rem;
-		font-size: 0.9375rem;
+		margin-bottom: 3.5rem;
 	}
 
 	h2 {
-		margin: 0 0 1rem;
-		font-size: 1.125rem;
+		margin: 0 0 1.25rem;
+		font-size: 1.1875rem;
 	}
 
 	.more {

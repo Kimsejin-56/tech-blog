@@ -3,9 +3,8 @@ import { SITE } from '../consts';
 ---
 
 <footer>
-	<div class="wrap row">
+	<div class="row">
 		<span>© {new Date().getFullYear()} {SITE.author}</span>
-		<a href="/rss.xml">RSS</a>
 	</div>
 </footer>
 
@@ -17,17 +16,14 @@ import { SITE } from '../consts';
 	}
 
 	.row {
-		display: flex;
-		justify-content: space-between;
-		padding-block: 1.5rem;
+		max-width: 68rem;
+		margin-inline: auto;
+		padding: 1.5rem 3rem;
 	}
 
-	a {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	a:hover {
-		color: var(--ink);
+	@media (max-width: 62rem) {
+		.row {
+			padding-inline: 1.25rem;
+		}
 	}
 </style>

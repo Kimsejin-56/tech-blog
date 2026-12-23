@@ -1,0 +1,83 @@
+---
+import type { Art } from '../consts';
+
+interface Props {
+	name: Art;
+}
+
+const { name } = Astro.props;
+const lanes = [44, 60, 76, 92, 108, 124, 140, 156];
+---
+
+<svg viewBox="0 0 400 200" aria-hidden="true" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+	{
+		name === 'converge' && (
+			<>
+				<path class="dim dash" d={lanes.map((y) => `M72 ${y}H180`).join('')} />
+				<path class="dim" d="M184 44C228 44 212 100 246 100M184 156C228 156 212 100 246 100" />
+				<path class="key" d="M246 100H324" />
+				<circle class="dot" cx="328" cy="100" r="4.5" />
+			</>
+		)
+	}
+	{
+		name === 'overlap' && (
+			<>
+				<path class="dim dash" d="M72 74H328M72 126H328" />
+				<path class="dim" d="M176 48V152M228 48V152" />
+				<path class="mid" d="M100 74H228" />
+				<path class="key" d="M176 126H290" />
+				<circle class="dot" cx="290" cy="126" r="4.5" />
+			</>
+		)
+	}
+	{
+		name === 'trace' && (
+			<>
+				<path class="dim dash" d="M72 52H328M72 84H328M72 116H328M72 148H328" />
+				<path class="mid" d="M72 132H128L152 84L176 132H204" />
+				<path class="key" d="M204 132L228 60L252 132H328" />
+				<circle class="dot" cx="228" cy="60" r="4.5" />
+			</>
+		)
+	}
+	{
+		name === 'layers' && (
+			<>
+				<path class="dim" d="M200 92L304 132L200 172L96 132z" />
+				<path class="mid" d="M200 60L304 100L200 140L96 100z" />
+				<path class="key" d="M200 28L304 68L200 108L96 68z" />
+			</>
+		)
+	}
+</svg>
+
+<style>
+	svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.dim {
+		stroke: var(--line-strong);
+	}
+
+	.mid {
+		stroke: var(--muted);
+		stroke-width: 2;
+	}
+
+	.key {
+		stroke: var(--ink);
+		stroke-width: 2;
+	}
+
+	.dash {
+		stroke-dasharray: 2 6;
+	}
+
+	.dot {
+		fill: var(--ink);
+	}
+</style>

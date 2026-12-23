@@ -26,15 +26,16 @@ const tags = countByTag(await getVisiblePosts());
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.6rem;
-		margin: 1.25rem 0 0;
+		margin: 2rem 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	a {
 		display: block;
-		padding: 0.35rem 0.75rem;
+		padding: 0.4rem 0.85rem;
 		border: 1px solid var(--line);
+		border-radius: var(--radius-small);
 		font-size: 0.9375rem;
 		text-decoration: none;
 	}

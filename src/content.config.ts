@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { CATEGORIES, type Category } from './consts';
+import { ARTS, CATEGORIES, type Category } from './consts';
 
 const categoryKeys = Object.keys(CATEGORIES) as [Category, ...Category[]];
 const urlSafeName = z
@@ -21,6 +21,7 @@ const posts = defineCollection({
 			summary: z.array(z.string()).default([]),
 			tags: z.array(urlSafeName).default([]),
 			cover: image().optional(),
+			art: z.enum(ARTS).optional(),
 			draft: z.boolean().default(false),
 		}),
 });

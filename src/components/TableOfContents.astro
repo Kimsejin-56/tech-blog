@@ -27,17 +27,16 @@ const { headings } = Astro.props;
 		line-height: 1.5;
 	}
 
-	li {
-		padding-block: 0.25rem;
-	}
-
-	.nested {
-		padding-left: 0.9rem;
-	}
-
 	a {
+		display: block;
+		padding: 0.3rem 0 0.3rem 0.9rem;
+		border-left: 1px solid var(--line);
 		color: var(--muted);
 		text-decoration: none;
+	}
+
+	.nested a {
+		padding-left: 1.75rem;
 	}
 
 	a:hover,
@@ -46,6 +45,7 @@ const { headings } = Astro.props;
 	}
 
 	a[aria-current] {
-		font-weight: 700;
+		border-left-color: var(--ink);
+		font-weight: 500;
 	}
 </style>

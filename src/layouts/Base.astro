@@ -3,7 +3,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/global.css';
 import regularFont from 'spoqa-han-sans/Subset/SpoqaHanSansNeo/SpoqaHanSansNeo-Regular.woff2?url';
 import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+import Header, { type Crumb } from '../components/Header.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { SITE } from '../consts';
 
@@ -11,9 +11,15 @@ interface Props {
 	title?: string;
 	description?: string;
 	type?: 'website' | 'article';
+	crumbs?: Crumb[];
 }
 
-const { title, description = SITE.description, type = 'website' } = Astro.props;
+const {
+	title,
+	description = SITE.description,
+	type = 'website',
+	crumbs = [{ label: title ?? '홈' }],
+} = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -29,7 +35,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="preload" href={regularFont} as="font" type="font/woff2" crossorigin />
 		<link rel="sitemap" href="/sitemap-index.xml" />
-		<link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
 		<meta property="og:site_name" content={SITE.title} />
 		<meta property="og:locale" content="ko_KR" />
 		<meta property="og:type" content={type} />
@@ -45,35 +50,50 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 	</head>
 	<body>
 		<a class="skip-link" href="#main">본문으로 건너뛰기</a>
-		<Header />
-		<div class="wrap frame">
+		<div class="frame">
 			<Sidebar />
-			<main id="main">
-				<slot />
-			</main>
+			<div class="page">
+				<Header crumbs={crumbs} />
+				<main id="main">
+					<slot />
+				</main>
+				<Footer />
+			</div>
 		</div>
-		<Footer />
 	</body>
 </html>
 
 <style>
 	.frame {
-		flex: 1;
 		display: grid;
-		grid-template-columns: 15rem minmax(0, 1fr);
-		gap: 3rem;
-		padding-block: 1.5rem 5rem;
+		grid-template-columns: 16.5rem minmax(0, 1fr);
+	}
+
+	.page {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
 	}
 
 	main {
-		padding-top: 0.5rem;
+		flex: 1;
+		width: 100%;
+		max-width: 68rem;
+		margin-inline: auto;
+		padding: 3.5rem 3rem 6rem;
 	}
 
 	@media (max-width: 62rem) {
 		.frame {
 			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: auto 1fr;
-			gap: 2rem;
+		}
+
+		.page {
+			min-height: calc(100vh - var(--header-height));
+		}
+
+		main {
+			padding: 2.5rem 1.25rem 4rem;
 		}
 	}
 </style>
