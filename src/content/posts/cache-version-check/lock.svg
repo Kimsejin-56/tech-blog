@@ -1,0 +1,9 @@
+<svg viewBox="0 0 480 252" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="저장이 락을 쥐고 있으면 갱신은 캐시 반영이 끝난 뒤에 실행된다">
+  <g fill="currentColor" stroke="none" font-size="13"><text x="14" y="62">DB</text><text x="14" y="132">A의 캐시</text><text x="14" y="194">A의 작업</text></g>
+  <path d="M90 58H466M90 128H466"/><path d="M90 190H466" stroke-opacity=".35"/>
+  <path d="M130 190H300M325 190H440" stroke-width="6" stroke-linecap="butt"/>
+  <path d="M150 184V63M280 184V133M400 184V133M400 123V63" stroke-dasharray="3 4" stroke-opacity=".7"/>
+  <circle cx="150" cy="58" r="4" fill="var(--figure-bg)"/><circle cx="238" cy="58" r="4" fill="var(--figure-bg)"/><circle cx="280" cy="128" r="4" fill="var(--figure-bg)"/><circle cx="400" cy="128" r="4" fill="var(--figure-bg)"/>
+  <g fill="currentColor" stroke="none" font-size="13" text-anchor="middle"><text x="150" y="26">버전 6</text><text x="150" y="44">2000원</text><text x="238" y="26">B: 버전 7</text><text x="238" y="44">3000원</text><text x="112" y="98">버전 5</text><text x="112" y="116">1000원</text><text x="280" y="98">버전 6</text><text x="280" y="116">2000원</text><text x="432" y="98">버전 7</text><text x="432" y="116">3000원</text></g>
+  <g fill="currentColor" stroke="none" font-size="13" text-anchor="middle"><text x="150" y="216">① 저장</text><text x="150" y="235">2000원 커밋</text><text x="272" y="216">② 캐시 반영</text><text x="272" y="235">2000원</text><text x="400" y="216">③ 정기 갱신</text><text x="400" y="235">전체 읽기</text></g>
+</svg>
